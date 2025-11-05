@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Service Request</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="/static/javascript.js"></script>
+</head>
+<body>
+    <div class="sidebar">
+        <img src="/static/images/logo.png" alt="logo">
+        <button onclick="back_button()">Back</button>
+    </div>
+
+    <div class="main-content">
+        <div class="profile-container">
+            <div class="title">
+                <h1>Service Request</h1>
+            </div>
+
+            <div style="text-align: center; color: red; font-weight: 900;">
+                {% with messages = get_flashed_messages() %}
+                    {% if messages %}
+                        {% for message in messages %}
+                            <b>{{ message }}</b><br>
+                        {% endfor %}
+                    {% endif %}
+                {% endwith %}
+            </div>
+
+            <br><hr><br>
+
+            <h2 class="title">Service Details</h2>
+            <table class="styled-table">
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Base Price</th>
+                    <th>Time Required</th>
+                </tr>
+                <tr>
+                    <td><a href="/service/{{service_req.service_id}}">{{service_req.service_id}}</a></td>
+                    <td>{{service_req.service_name}}</td>
+                    <td>{{service_req.base_price}}</td>
+                    <td>{{service_req.time_required}}</td>
+                </tr>
+            </table>
+
+            <br><hr><br>
+
+            <h2 class="title">Customer Details</h2>
+            <table class="styled-table">
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>City</th>
+                    <th>Rating</th>
+                </tr>
+                <tr>
+                    <td><a href="/customer/{{service_req.customer_id}}">{{service_req.customer_id}}</a></td>
+                    <td>{{service_req.customer_name}}</td>
+                    <td>{{service_req.customer_city}}</td>
+                    <td>{{service_req.customer_rating}} <span style="color:darkorange;font-size:larger;">&#9733;</span></td>
+                </tr>
+            </table>
+
+            <br><hr><br>
+
+            <h2 class="title">Professional Details</h2>
+            {% if service_req.professional_id %}
+            <table class="styled-table">
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Experience</th>
+                    <th>Rating</th>
+                </tr>
+                <tr>
+                    <td><a href="/professional/{{service_req.professional_id}}">{{service_req.professional_id}}</a></td>
+                    <td>{{service_req.professional_name}}</td>
+                    <td>{{service_req.professional_experience}}</td>
+                    <td>{{service_req.professional_rating}} <span style="color:darkorange;font-size:larger;">&#9733;</span></td>
+                </tr>
+            </table>
+            {% else %}
+            <div class="details">
+                <h3>No professional assigned yet.</h3>
+            </div>
+            {% endif %}
+
+            <br><hr><br>
+
+            <h2 class="title">Request Info</h2>
+            <table class="styled-table">
+                <tr>
+                    <th>Request ID</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                </tr>
+                <tr>
+                    <td>{{service_req.request_id}}</td>
+                    <td>{{service_req.request_date}}</td>
+                    <td>{{service_req.request_status}}</td>
+                </tr>
+            </table>
+
+        </div>
+    </div>
+</body>
+</html>

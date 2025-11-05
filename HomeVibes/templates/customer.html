@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="sidebar">
+        <img src="/static/images/logo.png" alt="logo">
+        <button onclick="back_button()">Back</button>
+    </div>
+
+    <div class="main-content">
+        <div class="profile-container">
+            <div class="title">
+                <h1>Customer</h1>
+            </div>
+
+            <div style="text-align: center; color: red; font-weight: 900;">
+                {% with messages = get_flashed_messages() %}
+                    {% if messages %}
+                        {% for message in messages %}
+                            <b>{{message}}</b><br>
+                        {% endfor %}
+                    {% endif %}
+                {% endwith %}
+            </div>
+
+            <div>
+                <h2 style="display:inline;">{{customer.name}}</h2><br><hr><br>
+                <div class="details">
+                    <div>
+                        <h4>Email: {{customer.email_id}}</h4>
+                        <h4>Phone: {{customer.phone_no}}</h4>
+                        <h4>Address: {{customer.address}}</h4>
+                    </div>
+                    <div>
+                        <h4>City: {{customer.city}}</h4>
+                        <h4>PIN Code: {{customer.pincode}}</h4>
+                        <h4>Rating: {{'%.2f' % customer.rating}} 
+                            <span style="color:darkorange;font-size: larger;">&#9733;</span>
+                        </h4>
+                    </div>
+                </div>
+            </div>
+
+            <br><hr><br>
+
+            <h2 class="title">Service History</h2>
+            {% if requests %}
+            <table class="styled-table">
+                <tr>
+                    <th>ID</th>
+                    <th>Service</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                </tr>
+                {% for req in requests %}
+                <tr>
+                    <td><a href="/service_request/{{req.request_id}}">{{req.request_id}}</a></td>
+                    <td>{{req.service_name}}</td>
+                    <td>{{req.request_date}}</td>
+                    <td>{{req.request_status}}</td>
+                </tr>
+                {% endfor %}
+            </table>
+            {% else %}
+            <div class="details">
+                <h3>No service history found.</h3>
+            </div>
+            {% endif %}
+
+            <br><hr><br>
+
+            <h2 class="title">Feedback from Professionals</h2>
+            {% if ratings %}
+            <table class="styled-table">
+                <tr>
+                    <th>Request ID</th>
+                    <th>Professional ID</th>
+                    <th>Stars</th>
+                    <th>Comments</th>
+                </tr>
+                {% for rating in ratings %}
+                <tr>
+                    <td><a href="/service_request/{{rating.rrequest_id}}">{{rating.rrequest_id}}</a></td>
+                    <td><a href="/professional/{{rating.rprofessional_id}}">{{rating.rprofessional_id}}</a></td>
+                    <td>{{rating.stars}}</td>
+                    <td>{{rating.comments}}</td>
+                </tr>
+                {% endfor %}
+            </table>
+            {% else %}
+            <div class="details">
+                <h3>No feedback received yet.</h3>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>
